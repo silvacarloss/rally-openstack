@@ -1,0 +1,146 @@
+================================================================================
+Running performance comparison
+================================================================================
+
+Scanning pre-eventlet results from: runs/pre-eventlet-results
+  Found 3 files
+
+Scanning post-eventlet results from: runs/post-eventlet-results
+  Found 3 files
+
+
+================================================================================
+AVERAGE PERFORMANCE COMPARISON REPORT
+================================================================================
+Pre-eventlet:  runs/pre-eventlet-results (3 runs)
+Post-eventlet: runs/post-eventlet-results (3 runs)
+Threshold:     5.0% (changes above this are flagged)
+================================================================================
+
+Calculating pre-eventlet averages...
+  Processing run-1.json...
+    Found 1 task(s), 8 subtask(s), 8 workload(s)
+  Processing run-2.json...
+    Found 1 task(s), 8 subtask(s), 8 workload(s)
+  Processing run-3.json...
+    Found 1 task(s), 8 subtask(s), 8 workload(s)
+✓ Pre-eventlet:  8 unique workloads
+
+Calculating post-eventlet averages...
+  Processing run-1.json...
+    Found 1 task(s), 8 subtask(s), 8 workload(s)
+  Processing run-2.json...
+    Found 1 task(s), 8 subtask(s), 8 workload(s)
+  Processing run-3.json...
+    Found 1 task(s), 8 subtask(s), 8 workload(s)
+✓ Post-eventlet: 8 unique workloads
+
+Common workloads to compare (8):
+  1. ManilaShares.create_and_delete_share tests :: ManilaShares.create_and_delete_share
+  2. ManilaShares.create_and_extend_share tests :: ManilaShares.create_and_extend_share
+  3. ManilaShares.create_and_list_share tests :: ManilaShares.create_and_list_share
+  4. ManilaShares.create_and_shrink_share tests :: ManilaShares.create_and_shrink_share
+  5. ManilaShares.create_share_then_allow_and_deny_access tests :: ManilaShares.create_share_then_allow_and_deny_access
+  6. ManilaShares.list_shares tests :: ManilaShares.list_shares
+  7. ManilaShares.set_and_delete_metadata tests :: ManilaShares.set_and_delete_metadata
+  8. Test Manila Quotas context :: Dummy.openstack
+
+================================================================================
+DETAILED COMPARISON
+================================================================================
+
+Workload: ManilaShares.create_and_delete_share tests :: ManilaShares.create_and_delete_share
+────────────────────────────────────────────────────────────────────────────────
+  ✓ No significant changes detected (within 5.0% threshold)
+    full_duration: 13.102667s → 13.108400s (+0.04%)
+
+Workload: ManilaShares.create_and_extend_share tests :: ManilaShares.create_and_extend_share
+────────────────────────────────────────────────────────────────────────────────
+  ✓ No significant changes detected (within 5.0% threshold)
+    full_duration: 15.147867s → 14.900100s (-1.64%)
+
+Workload: ManilaShares.create_and_list_share tests :: ManilaShares.create_and_list_share
+────────────────────────────────────────────────────────────────────────────────
+  ✓ No significant changes detected (within 5.0% threshold)
+    full_duration: 13.340200s → 13.475100s (+1.01%)
+
+Workload: ManilaShares.create_and_shrink_share tests :: ManilaShares.create_and_shrink_share
+────────────────────────────────────────────────────────────────────────────────
+  ✓ No significant changes detected (within 5.0% threshold)
+    full_duration: 14.939200s → 15.074333s (+0.90%)
+
+Workload: ManilaShares.create_share_then_allow_and_deny_access tests :: ManilaShares.create_share_then_allow_and_deny_access
+────────────────────────────────────────────────────────────────────────────────
+  🟢 IMPROVEMENT - min_duration
+    Pre-eventlet (avg):  29.548067s
+    Post-eventlet (avg): 11.133333s
+    Difference:          -18.414733s (-62.32%)
+  🟢 IMPROVEMENT - max_duration
+    Pre-eventlet (avg):  30.278600s
+    Post-eventlet (avg): 11.360000s
+    Difference:          -18.918600s (-62.48%)
+  🟢 IMPROVEMENT - load_duration
+    Pre-eventlet (avg):  30.281733s
+    Post-eventlet (avg): 11.361033s
+    Difference:          -18.920700s (-62.48%)
+  🟢 IMPROVEMENT - full_duration
+    Pre-eventlet (avg):  38.075267s
+    Post-eventlet (avg): 19.124533s
+    Difference:          -18.950733s (-49.77%)
+
+Workload: ManilaShares.list_shares tests :: ManilaShares.list_shares
+────────────────────────────────────────────────────────────────────────────────
+  ✓ No significant changes detected (within 5.0% threshold)
+    full_duration: 1.458417s → 1.479737s (+1.46%)
+
+Workload: ManilaShares.set_and_delete_metadata tests :: ManilaShares.set_and_delete_metadata
+────────────────────────────────────────────────────────────────────────────────
+  ✓ No significant changes detected (within 5.0% threshold)
+    full_duration: 13.529100s → 13.545333s (+0.12%)
+
+Workload: Test Manila Quotas context :: Dummy.openstack
+────────────────────────────────────────────────────────────────────────────────
+  🔴 REGRESSION - min_duration
+    Pre-eventlet (avg):  0.000399s
+    Post-eventlet (avg): 0.000487s
+    Difference:          +0.000088s (+22.16%)
+  🔴 REGRESSION - max_duration
+    Pre-eventlet (avg):  0.000399s
+    Post-eventlet (avg): 0.000487s
+    Difference:          +0.000088s (+22.16%)
+  🔴 REGRESSION - load_duration
+    Pre-eventlet (avg):  0.000399s
+    Post-eventlet (avg): 0.000487s
+    Difference:          +0.000088s (+22.16%)
+
+
+================================================================================
+SUMMARY
+================================================================================
+
+Total workloads compared: 8
+  Workloads with regressions:   1
+  Workloads with improvements:  1
+  Workloads with no significant change: 6
+
+🔴 PERFORMANCE REGRESSIONS DETECTED: 3 metric(s)
+   Affected workloads: 1
+   - Test Manila Quotas context :: Dummy.openstack
+
+🟢 PERFORMANCE IMPROVEMENTS: 4 metric(s)
+   Affected workloads: 1
+   - ManilaShares.create_share_then_allow_and_deny_access tests :: ManilaShares.create_share_then_allow_and_deny_access
+
+================================================================================
+OVERALL VERDICT
+================================================================================
+
+✓  POST-EVENTLET VERSION HAS BETTER PERFORMANCE
+   Improvements: 4 | Regressions: 3
+   Net change: 1 more improvements
+
+================================================================================
+
+⚠ WARNING: Performance regressions detected!
+The post-eventlet changes should not introduce performance regressions.
+
